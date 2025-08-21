@@ -1,0 +1,453 @@
+<html lang="zh-CN"><head>
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>乌东村茶文化AI问答</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&amp;family=Ma+Shan+Zheng&amp;display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2C5F2D',      // 深茶绿 - 主色调
+                        secondary: '#97724A',    // 土褐色 - 辅助色
+                        accent: '#F4A259',       // 茶汤橙 - 强调色
+                        light: '#F5F5DC',        // 米色 - 背景色
+                        dark: '#333333',         // 深灰 - 文本色
+                        'tea-green': '#8DB600',  // 茶绿
+                        'miao-red': '#B31B1B',   // 苗族红
+                        'miao-blue': '#005A9C',  // 苗族蓝
+                        'young-green': '#4CAF50', // 年轻的绿色
+                        'soft-pink': '#FFC0CB',  // 柔和粉色
+                        'light-blue': '#ADD8E6', // 浅蓝色
+                        'bright-green': '#7BC043', // 明亮绿
+                        'warm-yellow': '#FFD700', // 暖黄色
+                        'miao-purple': '#8A2BE2', // 苗族紫
+                    },
+                    fontFamily: {
+                        sans: ['Noto Sans SC', 'sans-serif'],
+                        miao: ['Ma Shan Zheng', 'cursive'] // 苗文风格字体
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .bg-tea-pattern {
+                background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%232C5F2D' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            }
+            .scrollbar-hide::-webkit-scrollbar {
+                display: none;
+            }
+            .scrollbar-hide {
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+            }
+            .typing-animation::after {
+                content: '|';
+                animation: typing 1s infinite;
+            }
+            @keyframes typing {
+                0%, 100% { opacity: 1; }
+                50% { opacity: 0; }
+            }
+            .message-appear {
+                animation: fadeIn 0.5s ease-in-out;
+            }
+            @keyframes fadeIn {
+                from { opacity: 0; transform: translateY(10px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+            .miao-border {
+                border: 2px solid #97724A;
+                border-image: linear-gradient(to right, #97724A, #B31B1B, #97724A) 1;
+            }
+            .miao-text {
+                font-family: 'Ma Shan Zheng', cursive;
+                color: #2C5F2D;
+            }
+            .young-border {
+                border: 2px solid #4CAF50;
+                border-radius: 12px;
+            }
+            .bubble {
+                border-radius: 18px;
+                position: relative;
+            }
+            .user-bubble::after {
+                content: '';
+                position: absolute;
+                right: -10px;
+                bottom: 15px;
+                border-width: 10px 0 0 10px;
+                border-style: solid;
+                border-color: transparent transparent transparent #2C5F2D;
+            }
+            .ai-bubble::after {
+                content: '';
+                position: absolute;
+                left: -10px;
+                bottom: 15px;
+                border-width: 0 0 10px 10px;
+                border-style: solid;
+                border-color: transparent transparent #fff transparent;
+            }
+            .decorative-pattern {
+                background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%2397724A' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+            }
+            .animated-gradient {
+                background-size: 400% 400%;
+                animation: gradient 15s ease infinite;
+            }
+            @keyframes gradient {
+                0% { background-position: 0% 50%; }
+                50% { background-position: 100% 50%; }
+                100% { background-position: 0% 50%; }
+            }
+            .float-animation {
+                animation: float 3s ease-in-out infinite;
+            }
+            @keyframes float {
+                0% { transform: translateY(0px); }
+                50% { transform: translateY(-10px); }
+                100% { transform: translateY(0px); }
+            }
+            .scale-hover {
+                transition: transform 0.3s ease;
+            }
+            .scale-hover:hover {
+                transform: scale(1.03);
+            }
+            .text-shadow {
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            }
+            .card-shadow {
+                box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            }
+            .tea-leaf-bg {
+                background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M50 10C32.4 10 18 24.4 18 42c0 17.6 14.4 32 32 32s32-14.4 32-32c0-17.6-14.4-32-32-32zm0 52c-11 0-20-8.9-20-20 0-11 8.9-20 20-20s20 8.9 20 20c0 11-8.9 20-20 20z' fill='%232C5F2D' fill-opacity='0.03' fill-rule='evenodd'/%3E%3C/svg%3E");
+            }
+            .btn-ghost {
+                background-color: transparent;
+                border: 1px solid currentColor;
+                transition: all 0.3s ease;
+            }
+            .btn-ghost:hover {
+                background-color: currentColor;
+                color: white;
+            }
+            .bg-tea-stain {
+                background-image: linear-gradient(120deg, #F5F5DC 0%, #E8E8D0 100%);
+            }
+            .text-balance {
+                text-wrap: balance;
+            }
+        }
+    </style>
+    <script src="script.js"></script>
+</head>
+<body class="bg-light bg-tea-pattern min-h-screen font-sans text-dark tea-leaf-bg">
+    <!-- 顶部导航栏 -->
+    <header class="bg-gradient-to-r from-primary/90 to-secondary/90 text-white shadow-lg sticky top-0 z-50 transition-all duration-300 backdrop-blur-sm">
+        <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="relative">
+                    <img src="https://picsum.photos/seed/tea-leaf/60/60" alt="乌东村茶文化标志" class="h-12 w-12 rounded-full object-cover young-border float-animation">
+                    <div class="absolute -bottom-1 -right-1 bg-accent text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
+                        <i class="fa fa-leaf"></i>
+                    </div>
+                </div>
+                <h1 class="text-xl md:text-2xl font-bold miao-text text-shadow">乌东村茶文化小助手</h1>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button id="theme-toggle" class="p-2 rounded-full hover:bg-white/20 transition-all transform hover:scale-110">
+                    <i class="fa fa-moon-o text-xl"></i>
+                </button>
+                <button id="info-button" class="p-2 rounded-full hover:bg-white/20 transition-all transform hover:scale-110">
+                    <i class="fa fa-info-circle text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-6 flex flex-col md:flex-row gap-6">
+        <!-- 左侧边栏 -->
+        <aside class="md:w-1/4 lg:w-1/5 bg-white/80 backdrop-blur-sm rounded-2xl shadow-lg p-5 h-[calc(100vh-5rem)] sticky top-[5rem] overflow-y-auto scrollbar-hide young-border scale-hover">
+            <div class="mb-6">
+                <div class="relative flex items-center justify-center mb-4">
+                    <div class="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center">
+                        <i class="fa fa-leaf text-3xl text-primary"></i>
+                    </div>
+                    <div class="absolute top-0 right-0 bg-accent text-white text-xs rounded-full px-2 py-1">
+                        国家级非遗
+                    </div>
+                </div>
+                <h2 class="text-xl font-semibold mb-3 text-center miao-text">关于乌东村</h2>
+                <p class="text-sm text-gray-600 text-center">乌东村位于中国贵州省雷山县，是一个有着600多年茶文化历史的苗族村落，以其独特的茶叶种植、加工技艺和茶文化闻名。</p>
+                
+                <!-- 新增：茶文化视频快捷按钮 -->
+                <div class="mt-4 flex justify-center space-x-2">
+                    <a href="https://www.bilibili.com/video/BV1P64y1o7RZ?t=141.5" target="_blank" class="text-xs bg-red-500 hover:bg-red-600 text-white px-3 py-1.5 rounded-full transition-colors flex items-center">
+                        <i class="fa fa-play-circle mr-1"></i> B站视频
+                    </a>
+                    <a href="https://youtu.be/L_u8gk6E_7g" target="_blank" class="text-xs bg-red-700 hover:bg-red-800 text-white px-3 py-1.5 rounded-full transition-colors flex items-center">
+                        <i class="fa fa-youtube-play mr-1"></i> YouTube
+                    </a>
+                </div>
+            </div>
+            
+            <div class="mb-6">
+                <h2 class="text-lg font-semibold mb-3 flex items-center miao-text">
+                    <i class="fa fa-book text-primary mr-2"></i>茶文化知识库
+                </h2>
+                <ul class="space-y-3 text-sm">
+                    <li class="cursor-pointer hover:bg-light-blue/20 p-3 rounded-xl transition-all scale-hover">
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center mr-3">
+                                <i class="fa fa-leaf text-primary"></i>
+                            </div>
+                            <span>茶叶品种与种植</span>
+                        </div>
+                    </li>
+                    <li class="cursor-pointer hover:bg-light-blue/20 p-3 rounded-xl transition-all scale-hover">
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center mr-3">
+                                <i class="fa fa-coffee text-primary"></i>
+                            </div>
+                            <span>传统制茶工艺</span>
+                        </div>
+                    </li>
+                    <li class="cursor-pointer hover:bg-light-blue/20 p-3 rounded-xl transition-all scale-hover">
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center mr-3">
+                                <i class="fa fa-trophy text-primary"></i>
+                            </div>
+                            <span>茶道与茶艺</span>
+                        </div>
+                    </li>
+                    <li class="cursor-pointer hover:bg-light-blue/20 p-3 rounded-xl transition-all scale-hover">
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center mr-3">
+                                <i class="fa fa-calendar text-primary"></i>
+                            </div>
+                            <span>茶文化节庆</span>
+                        </div>
+                    </li>
+                    <li class="cursor-pointer hover:bg-light-blue/20 p-3 rounded-xl transition-all scale-hover">
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center mr-3">
+                                <i class="fa fa-users text-primary"></i>
+                            </div>
+                            <span>茶与苗族文化</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="mb-6">
+                <h2 class="text-lg font-semibold mb-3 flex items-center miao-text">
+                    <i class="fa fa-question-circle text-primary mr-2"></i>常见问题
+                </h2>
+                <ul class="space-y-3 text-sm">
+                    <li class="cursor-pointer hover:bg-light-blue/30 transition-colors p-3 rounded-xl scale-hover">
+                        <span class="text-miao-red">Q:</span> 乌东村茶叶有哪些特色？
+                    </li>
+                    <li class="cursor-pointer hover:bg-light-blue/30 transition-colors p-3 rounded-xl scale-hover">
+                        <span class="text-miao-red">Q:</span> 苗族的茶文化有什么独特之处？
+                    </li>
+                    <li class="cursor-pointer hover:bg-light-blue/30 transition-colors p-3 rounded-xl scale-hover">
+                        <span class="text-miao-red">Q:</span> 乌东村的茶叶是如何制作的？
+                    </li>
+                    <li class="cursor-pointer hover:bg-light-blue/30 transition-colors p-3 rounded-xl scale-hover">
+                        <span class="text-miao-red">Q:</span> 什么时候去乌东村体验茶文化最好？
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="mt-auto">
+                <div class="bg-gradient-to-r from-light-blue/20 to-soft-pink/20 p-4 rounded-xl border border-gray-200 young-border scale-hover">
+                    <h3 class="text-sm font-medium mb-3 text-center miao-text">AI助手状态</h3>
+                    <div class="flex items-center justify-center">
+                        <span class="h-3 w-3 rounded-full bg-young-green mr-2 animate-pulse"></span>
+                        <span class="text-xs text-gray-600">在线，随时为您服务</span>
+                    </div>
+                    <div class="mt-3 text-xs text-gray-500 text-center">
+                        今天已有 <span class="font-bold text-miao-red">128</span> 人咨询
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- 右侧聊天区域 -->
+        <section class="md:w-3/4 lg:w-4/5 bg-white/80 backdrop-blur-sm rounded-2xl shadow-lg overflow-hidden flex flex-col h-[calc(100vh-5rem)] young-border scale-hover">
+            <!-- 聊天头部 -->
+            <div class="p-4 border-b border-gray-200 flex items-center justify-between">
+                <div class="flex items-center">
+                    <div class="relative">
+                        <img src="https://picsum.photos/seed/ai-tea/60/60" alt="AI助手头像" class="h-12 w-12 rounded-full object-cover young-border float-animation">
+                        <div class="absolute -bottom-1 -right-1 bg-young-green text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
+                            <i class="fa fa-comments"></i>
+                        </div>
+                    </div>
+                    <div class="ml-3">
+                        <h3 class="font-medium text-lg miao-text">酉良茶韵黔尝AI</h3>
+                        <p class="text-xs text-gray-500">乌东村茶文化智能小助手</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <button class="p-2 rounded-full hover:bg-gray-100 transition-colors">
+                        <i class="fa fa-refresh text-gray-500"></i>
+                    </button>
+                    <button class="p-2 rounded-full hover:bg-gray-100 transition-colors">
+                        <i class="fa fa-phone text-gray-500"></i>
+                    </button>
+                    <button class="p-2 rounded-full hover:bg-gray-100 transition-colors">
+                        <i class="fa fa-video-camera text-gray-500"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- 聊天内容区域 -->
+            <div id="chat-container" class="flex-grow p-6 overflow-y-auto scrollbar-hide bg-light/50">
+                <!-- 欢迎消息 -->
+                <div class="flex items-start mb-6 message-appear">
+                    <img src="https://picsum.photos/seed/ai-tea/50/50" alt="AI助手头像" class="h-10 w-10 rounded-full object-cover young-border">
+                    <div class="bg-white p-4 rounded-2xl rounded-tl-none shadow-md max-w-[85%] bubble ai-bubble young-border scale-hover">
+                        <div class="flex items-center mb-2">
+                            <span class="inline-block h-2 w-2 rounded-full bg-young-green mr-2"></span>
+                            <span class="text-xs text-gray-500">茶小韵</span>
+                        </div>
+                        <p class="text-sm">欢迎来到乌东村茶文化小助手！我是茶小韵，有什么关于乌东村茶文化的问题都可以问我哦~</p>
+                        <div class="mt-3 flex space-x-2 flex-wrap">
+                            <button class="text-xs bg-primary/10 hover:bg-primary/20 text-primary px-3 py-1 rounded-full transition-colors mb-2">
+                                <i class="fa fa-leaf mr-1"></i>乌东村茶叶有哪些特色？
+                            </button>
+                            <button class="text-xs bg-primary/10 hover:bg-primary/20 text-primary px-3 py-1 rounded-full transition-colors mb-2">
+                                <i class="fa fa-users mr-1"></i>苗族茶文化
+                            </button>
+                            <button class="text-xs bg-primary/10 hover:bg-primary/20 text-primary px-3 py-1 rounded-full transition-colors mb-2">
+                                <i class="fa fa-coffee mr-1"></i>传统制茶工艺
+                            </button>
+                            <button class="text-xs bg-primary/10 hover:bg-primary/20 text-primary px-3 py-1 rounded-full transition-colors mb-2">
+                                <i class="fa fa-map-marker mr-1"></i>乌东村地理位置
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 新增：虚拟茶园导览卡片 -->
+                <div class="flex items-start mb-6 message-appear">
+                    <img src="https://picsum.photos/seed/ai-tea/50/50" alt="AI助手头像" class="h-10 w-10 rounded-full object-cover young-border">
+                    <div class="bg-white p-4 rounded-2xl rounded-tl-none shadow-md max-w-[85%] bubble ai-bubble young-border scale-hover">
+                        <div class="flex items-center mb-2">
+                            <span class="inline-block h-2 w-2 rounded-full bg-young-green mr-2"></span>
+                            <span class="text-xs text-gray-500">茶小韵</span>
+                        </div>
+                        <div class="rounded-xl overflow-hidden border border-gray-100 mb-3">
+                            <img src="https://picsum.photos/seed/wudong-tea/800/400" alt="乌东村茶园风光" class="w-full h-40 object-cover">
+                            <div class="p-3">
+                                <h4 class="font-medium text-primary">虚拟茶园导览</h4>
+                                <p class="text-xs text-gray-600 mt-1">探索乌东村千年古茶园，感受云雾缭绕的茶乡风情</p>
+                                <div class="mt-2 flex justify-between items-center">
+                                    <span class="text-xs text-gray-500"><i class="fa fa-clock-o mr-1"></i> 约5分钟</span>
+                                    <a href="https://www.bing.com/maps?&ty=18&q=tea%20garden&ss=ypid.YN4067x4352462&mb=26.573137~107.970114~26.562466~107.986765&description=Zhou%20Stadium%20Tourism%20Commodity%20Market%2C%20Qiandongnan%2C%20Guizhou&cardbg=%23F98745&dt=1750089600000&tt=Qianchachun%20Tea%20Garden&tsts1=%2526ty%253D18%2526q%253Dtea%252520garden%2526ss%253Dypid.YN4067x4352462%2526mb%253D26.573137~107.970114~26.562466~107.986765%2526description%253DZhou%252520Stadium%252520Tourism%252520Commodity%252520Market%25252C%252520Qiandongnan%25252C%252520Guizhou%2526cardbg%253D%252523F98745%2526dt%253D1750089600000&tstt1=Qianchachun%20Tea%20Garden&cp=ndv539szxzh5&lvl=16&pi=0&ftst=1&ftics=True&v=2&sV=2&form=S00027" class="text-xs text-accent hover:underline flex items-center">
+                                        开始导览 <i class="fa fa-arrow-right ml-1"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-sm">点击上方卡片，开启乌东村虚拟茶园之旅，360°全景体验茶园风光与传统制茶工艺。</p>
+                    </div>
+                </div>
+                
+                <!-- 示例问题和回答 -->
+                <div class="flex items-start justify-end mb-6 message-appear">
+                    <div class="bg-gradient-to-r from-primary to-secondary text-white p-4 rounded-2xl rounded-tr-none shadow-md max-w-[85%] bubble user-bubble young-border scale-hover">
+                        <p class="text-sm">乌东村有多少年的茶文化历史了？</p>
+                        <div class="mt-2 text-xs text-white/70">刚刚</div>
+                    </div>
+                    <img src="https://picsum.photos/seed/user-tea/50/50" alt="用户头像" class="h-10 w-10 rounded-full object-cover young-border">
+                </div>
+                
+                <div class="flex items-start mb-6 message-appear">
+                    <img src="https://picsum.photos/seed/ai-tea/50/50" alt="AI助手头像" class="h-10 w-10 rounded-full object-cover young-border">
+                    <div class="bg-white p-4 rounded-2xl rounded-tl-none shadow-md max-w-[85%] bubble ai-bubble young-border scale-hover">
+                        <div class="flex items-center mb-2">
+                            <span class="inline-block h-2 w-2 rounded-full bg-young-green mr-2"></span>
+                            <span class="text-xs text-gray-500">茶小韵</span>
+                        </div>
+                        <p class="text-sm">乌东村的茶文化历史可以追溯到明朝永乐年间，距今已有600多年的历史。苗族祖先在这里定居后，就开始种植茶叶，并逐渐形成了独特的茶文化。</p>
+                        <div class="mt-3 bg-primary/5 p-3 rounded-xl">
+                            <p class="text-xs text-gray-600"><span class="font-medium">小贴士：</span> 乌东村的茶叶在每年清明前后采摘，品质最佳，这时候来乌东村可以体验到最正宗的采茶节哦！</p>
+                        </div>
+                        <!-- 新增：相关视频链接 -->
+<div class="mt-3">
+    <a href="https://www.bilibili.com/video/BV1124y1u79u?t=11.8" target="_blank" class="flex items-center text-xs text-accent hover:underline">
+        <i class="fa fa-play-circle mr-1"></i> 观看《乌东村采茶节》纪录片
+    </a>
+</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 输入区域 -->
+            <div class="p-4 border-t border-gray-200">
+                <div class="flex items-center mb-3">
+                    <button class="p-2 rounded-full hover:bg-gray-100 transition-colors mr-2">
+                        <i class="fa fa-smile-o text-gray-500"></i>
+                    </button>
+                    <button class="p-2 rounded-full hover:bg-gray-100 transition-colors mr-2">
+                        <i class="fa fa-paperclip text-gray-500"></i>
+                    </button>
+                    <button class="p-2 rounded-full hover:bg-gray-100 transition-colors mr-2">
+                        <i class="fa fa-microphone text-gray-500"></i>
+                    </button>
+                    <button class="p-2 rounded-full hover:bg-gray-100 transition-colors">
+                        <i class="fa fa-camera text-gray-500"></i>
+                    </button>
+                </div>
+                <form id="chat-form" class="flex items-center">
+                    <input type="text" id="user-input" placeholder="输入您关于乌东村茶文化的问题..." class="flex-grow border border-gray-300 rounded-full px-5 py-3 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary young-border">
+                    <button type="submit" class="ml-2 bg-gradient-to-r from-primary to-secondary hover:opacity-90 text-white p-3 rounded-full transition-all transform hover:scale-110 shadow-lg">
+                        <i class="fa fa-paper-plane"></i>
+                    </button>
+                </form>
+                <div class="mt-2 text-xs text-gray-500 flex justify-center">
+                    <span>滑动查看历史消息</span>
+                    <i class="fa fa-angle-up ml-1"></i>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 信息模态框 -->
+    <div id="info-modal" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center hidden">
+        <div class="bg-white rounded-2xl shadow-xl p-6 max-w-md w-full mx-4 transform transition-all scale-hover">
+            <div class="flex justify-between items-start mb-4">
+                <h3 class="text-lg font-semibold miao-text">关于乌东村茶文化小助手</h3>
+                <button id="close-modal" class="p-2 rounded-full hover:bg-gray-100 transition-colors">
+                    <i class="fa fa-times"></i>
+                </button>
+            </div>
+            <div class="text-sm text-gray-600 space-y-3">
+                <div class="flex items-start mb-4">
+                    <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center mr-3 mt-1 flex-shrink-0">
+                        <i class="fa fa-info-circle text-primary"></i>
+                    </div>
+                    <div>
+                        <p>本AI助手由DeepSeek大模型提供支持，专注于解答关于贵州省雷山县乌东村茶文化的相关问题。</p>
+                    </div>
+                </div>
+                <div class="flex items-start mb-4">
+                    <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center mr-3 mt-1 flex-shrink-0">
+                        </div></div></div></div></div></body></html>
